@@ -17,7 +17,7 @@ namespace NationalBankManagementSystem.Migrations
                 name: "Branches",
                 columns: table => new
                 {
-                    Code = table.Column<int>(type: "int", nullable: false),
+                    Code = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: false),
                     Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     Address = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
                     PhoneNumber = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false)
@@ -54,7 +54,7 @@ namespace NationalBankManagementSystem.Migrations
                     AccountType = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
                     CurrentBalance = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
                     OpeningDate = table.Column<DateTime>(type: "date", nullable: false),
-                    BranchCode = table.Column<int>(type: "int", nullable: false)
+                    BranchCode = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -77,7 +77,7 @@ namespace NationalBankManagementSystem.Migrations
                     Email = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
                     PhoneNumber = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
                     HireDate = table.Column<DateTime>(type: "date", nullable: false),
-                    BranchCode = table.Column<int>(type: "int", nullable: false)
+                    BranchCode = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -145,9 +145,26 @@ namespace NationalBankManagementSystem.Migrations
                 columns: new[] { "Code", "Address", "Name", "PhoneNumber" },
                 values: new object[,]
                 {
-                    { 101, "Corniche Road, Alexandria", "Alexandria Main Branch", "034000001" },
-                    { 102, "Tahrir Square, Cairo", "Cairo Downtown Branch", "022000002" },
-                    { 103, "Pyramids Road, Giza", "Giza Branch", "023000003" }
+                    { "ALX-01", "Corniche Road, Alexandria", "Alexandria Branch", "0345678901" },
+                    { "CAI-01", "Tahrir Square, Cairo", "Cairo Main Branch", "0223456789" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Customers",
+                columns: new[] { "Id", "Address", "CustomerType", "DateOfBirth", "Email", "FullName", "NationalId", "PhoneNumber" },
+                values: new object[,]
+                {
+                    { 1, "12 Nile St-Cairo-Egypt", "Individual", new DateTime(1990, 5, 12, 0, 0, 0, 0, DateTimeKind.Unspecified), "ahmed.ali@gmail.com", "Ahmed Ali", "29005120100011", "01011111111" },
+                    { 2, "5 Corniche St-Alexandria-Egypt", "Business", new DateTime(2000, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "info@niletrading.com", "Nile Trading LLC", "30001010200022", "01022222222" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Accounts",
+                columns: new[] { "AccountNumber", "AccountType", "BranchCode", "CurrentBalance", "OpeningDate" },
+                values: new object[,]
+                {
+                    { "2001-CUR", "Current", "CAI-01", 15400m, new DateTime(2022, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified) },
+                    { "3000-BUS", "Business", "ALX-01", 120000m, new DateTime(2023, 6, 1, 0, 0, 0, 0, DateTimeKind.Unspecified) }
                 });
 
             migrationBuilder.InsertData(
@@ -155,9 +172,17 @@ namespace NationalBankManagementSystem.Migrations
                 columns: new[] { "Id", "BranchCode", "Email", "FullName", "HireDate", "PhoneNumber" },
                 values: new object[,]
                 {
-                    { 1, 101, "ahmed.hassan@nbank.com", "Ahmed Hassan", new DateTime(2018, 3, 15, 0, 0, 0, 0, DateTimeKind.Unspecified), "01000000001" },
-                    { 2, 102, "sara.mahmoud@nbank.com", "Sara Mahmoud", new DateTime(2019, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "01000000002" },
-                    { 3, 103, "omar.khaled@nbank.com", "Omar Khaled", new DateTime(2020, 1, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), "01000000003" }
+                    { 1, "CAI-01", "ahmed.hassan@nbank.com", "Ahmed Hassan", new DateTime(2018, 3, 15, 0, 0, 0, 0, DateTimeKind.Unspecified), "01000000001" },
+                    { 2, "ALX-01", "sara.mahmoud@nbank.com", "Sara Mahmoud", new DateTime(2019, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "01000000002" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "AccountCustomers",
+                columns: new[] { "AccountNumber", "CustomerId", "AccountStatus", "OwnershipStartDate", "OwnershipType" },
+                values: new object[,]
+                {
+                    { "2001-CUR", 1, "Active", new DateTime(2022, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified), "Primary" },
+                    { "3000-BUS", 2, "Active", new DateTime(2023, 6, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Primary" }
                 });
 
             migrationBuilder.CreateIndex(

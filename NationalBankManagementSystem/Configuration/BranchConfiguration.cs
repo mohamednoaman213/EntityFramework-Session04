@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using NationalBankManagementSystem.Db_Context;
 
 namespace NationalBankManagementSystem.Configuration
 {
@@ -16,7 +17,7 @@ namespace NationalBankManagementSystem.Configuration
             builder.ToTable("Branches");
 
             builder.HasKey(b=>b.Code);
-            builder.Property(b=>b.Code).ValueGeneratedNever();
+            builder.Property(b=>b.Code).HasMaxLength(10);
 
             builder.Property(b=>b.Name).HasMaxLength(100).IsRequired();
 

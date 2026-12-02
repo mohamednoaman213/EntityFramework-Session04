@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using NationalBankManagementSystem.Db_Context;
 
 namespace NationalBankManagementSystem.Configuration
 {
@@ -30,6 +31,7 @@ namespace NationalBankManagementSystem.Configuration
                 .HasForeignKey<Manager>(b=>b.BranchCode)
                 .OnDelete(DeleteBehavior.Restrict);
             builder.HasIndex(b => b.BranchCode).IsUnique();
+            builder.Property(m => m.BranchCode).HasMaxLength(10);
 
             // Seed data
             builder.HasData(SeedData.Managers);

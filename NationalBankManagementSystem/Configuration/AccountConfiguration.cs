@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using NationalBankManagementSystem.Models;
-
+using NationalBankManagementSystem.Db_Context;
 namespace NationalBankManagementSystem.Configuration
 {
     public class AccountConfiguration :IEntityTypeConfiguration<Account>
@@ -18,12 +18,15 @@ namespace NationalBankManagementSystem.Configuration
             builder.Property(a => a.CurrentBalance).HasColumnType("decimal(18,2)");
 
             builder.Property(a => a.OpeningDate).HasColumnType("date");
-
+            
 
             builder.HasOne(a=>a.Branch)
                 .WithMany(b=>b.Accounts)
                 .HasForeignKey(a=>a.BranchCode)
                 .OnDelete(DeleteBehavior.Restrict);
+            builder.Property(a => a.BranchCode).HasMaxLength(10);
+            builder.HasData(SeedData.Accounts);
+
         }
     }
 }

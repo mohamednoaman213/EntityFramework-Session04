@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using NationalBankManagementSystem.Models;
+using NationalBankManagementSystem.Db_Context;
 
 namespace NationalBankManagementSystem.Configuration
 {

@@ -6,7 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
+using NationalBankManagementSystem.Db_Context;
 namespace NationalBankManagementSystem.Configuration
 {
 public class AccountCustomerConfiguration : IEntityTypeConfiguration<AccountCustomer>
@@ -29,6 +29,7 @@ public class AccountCustomerConfiguration : IEntityTypeConfiguration<AccountCust
                    .WithMany(c => c.AccountCustomers)
                    .HasForeignKey(ac => ac.CustomerId)
                    .OnDelete(DeleteBehavior.Cascade);
+            builder.HasData(SeedData.AccountCustomers);
         }
     }
 }

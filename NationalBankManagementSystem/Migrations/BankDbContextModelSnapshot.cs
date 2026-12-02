@@ -33,8 +33,10 @@ namespace NationalBankManagementSystem.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
-                    b.Property<int>("BranchCode")
-                        .HasColumnType("int");
+                    b.Property<string>("BranchCode")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
 
                     b.Property<decimal>("CurrentBalance")
                         .HasColumnType("decimal(18,2)");
@@ -47,6 +49,24 @@ namespace NationalBankManagementSystem.Migrations
                     b.HasIndex("BranchCode");
 
                     b.ToTable("Accounts", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            AccountNumber = "2001-CUR",
+                            AccountType = "Current",
+                            BranchCode = "CAI-01",
+                            CurrentBalance = 15400m,
+                            OpeningDate = new DateTime(2022, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            AccountNumber = "3000-BUS",
+                            AccountType = "Business",
+                            BranchCode = "ALX-01",
+                            CurrentBalance = 120000m,
+                            OpeningDate = new DateTime(2023, 6, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        });
                 });
 
             modelBuilder.Entity("NationalBankManagementSystem.Models.AccountCustomer", b =>
@@ -75,12 +95,31 @@ namespace NationalBankManagementSystem.Migrations
                     b.HasIndex("CustomerId");
 
                     b.ToTable("AccountCustomers");
+
+                    b.HasData(
+                        new
+                        {
+                            AccountNumber = "2001-CUR",
+                            CustomerId = 1,
+                            AccountStatus = "Active",
+                            OwnershipStartDate = new DateTime(2022, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            OwnershipType = "Primary"
+                        },
+                        new
+                        {
+                            AccountNumber = "3000-BUS",
+                            CustomerId = 2,
+                            AccountStatus = "Active",
+                            OwnershipStartDate = new DateTime(2023, 6, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            OwnershipType = "Primary"
+                        });
                 });
 
             modelBuilder.Entity("NationalBankManagementSystem.Models.Branch", b =>
                 {
-                    b.Property<int>("Code")
-                        .HasColumnType("int");
+                    b.Property<string>("Code")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
 
                     b.Property<string>("Address")
                         .IsRequired()
@@ -104,24 +143,17 @@ namespace NationalBankManagementSystem.Migrations
                     b.HasData(
                         new
                         {
-                            Code = 101,
-                            Address = "Corniche Road, Alexandria",
-                            Name = "Alexandria Main Branch",
-                            PhoneNumber = "034000001"
-                        },
-                        new
-                        {
-                            Code = 102,
+                            Code = "CAI-01",
                             Address = "Tahrir Square, Cairo",
-                            Name = "Cairo Downtown Branch",
-                            PhoneNumber = "022000002"
+                            Name = "Cairo Main Branch",
+                            PhoneNumber = "0223456789"
                         },
                         new
                         {
-                            Code = 103,
-                            Address = "Pyramids Road, Giza",
-                            Name = "Giza Branch",
-                            PhoneNumber = "023000003"
+                            Code = "ALX-01",
+                            Address = "Corniche Road, Alexandria",
+                            Name = "Alexandria Branch",
+                            PhoneNumber = "0345678901"
                         });
                 });
 
@@ -172,6 +204,30 @@ namespace NationalBankManagementSystem.Migrations
                         .IsUnique();
 
                     b.ToTable("Customers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Address = "12 Nile St-Cairo-Egypt",
+                            CustomerType = "Individual",
+                            DateOfBirth = new DateTime(1990, 5, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "ahmed.ali@gmail.com",
+                            FullName = "Ahmed Ali",
+                            NationalId = "29005120100011",
+                            PhoneNumber = "01011111111"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Address = "5 Corniche St-Alexandria-Egypt",
+                            CustomerType = "Business",
+                            DateOfBirth = new DateTime(2000, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "info@niletrading.com",
+                            FullName = "Nile Trading LLC",
+                            NationalId = "30001010200022",
+                            PhoneNumber = "01022222222"
+                        });
                 });
 
             modelBuilder.Entity("NationalBankManagementSystem.Models.Manager", b =>
@@ -182,8 +238,10 @@ namespace NationalBankManagementSystem.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("BranchCode")
-                        .HasColumnType("int");
+                    b.Property<string>("BranchCode")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -217,7 +275,7 @@ namespace NationalBankManagementSystem.Migrations
                         new
                         {
                             Id = 1,
-                            BranchCode = 101,
+                            BranchCode = "CAI-01",
                             Email = "ahmed.hassan@nbank.com",
                             FullName = "Ahmed Hassan",
                             HireDate = new DateTime(2018, 3, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -226,20 +284,11 @@ namespace NationalBankManagementSystem.Migrations
                         new
                         {
                             Id = 2,
-                            BranchCode = 102,
+                            BranchCode = "ALX-01",
                             Email = "sara.mahmoud@nbank.com",
                             FullName = "Sara Mahmoud",
                             HireDate = new DateTime(2019, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PhoneNumber = "01000000002"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            BranchCode = 103,
-                            Email = "omar.khaled@nbank.com",
-                            FullName = "Omar Khaled",
-                            HireDate = new DateTime(2020, 1, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PhoneNumber = "01000000003"
                         });
                 });
 

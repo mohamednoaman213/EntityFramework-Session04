@@ -9,7 +9,6 @@ namespace NationalBankManagementSystem.Models.Enums
 public enum AccountStatus
     { 
         Active=1,
-        Inactive=2,
-        Closed
+        Closed=2
     }
 }

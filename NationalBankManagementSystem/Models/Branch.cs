@@ -8,7 +8,7 @@ namespace NationalBankManagementSystem.Models
 {
  public class Branch
     {
-        public int Code{ get; set; }
+        public string Code{ get; set; } = null!;
         public string Name { get; set; } = null!;
         public string Address { get; set; } = null!;
         public string PhoneNumber { get; set; } = null!;

@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using NationalBankManagementSystem.Db_Context;
 
 namespace NationalBankManagementSystem.Configuration
 {
@@ -35,8 +36,8 @@ namespace NationalBankManagementSystem.Configuration
 
             builder.Property(c=>c.CustomerType).HasConversion<string>().HasMaxLength(100);
 
+            builder.HasData(SeedData.Customers);
 
-          
         }
     }
 }

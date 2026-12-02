@@ -14,7 +14,7 @@ namespace NationalBankManagementSystem.Models
 
 
         public Branch Branch { get; set; }
-        public int BranchCode { get; set; }
+        public string BranchCode { get; set; } = null!;
 
 
 
