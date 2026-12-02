@@ -9,6 +9,6 @@ namespace NationalBankManagementSystem.Models.Enums
   public enum OwnershipType
     {
         Primary=1,
-        Joint=2
+        CoHolder=2
     }
 }
